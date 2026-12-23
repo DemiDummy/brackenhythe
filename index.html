@@ -4,12 +4,35 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Brackenhythe</title>
+    <meta name="description" content="A river town to walk through, early in the morning, after rain." />
     <link rel="icon" href="data:," />
-    <style>html,body{background:#1b2022;height:100%;margin:0;overflow:hidden}#app{position:fixed;inset:0}#app canvas{width:100%;height:100%;display:block}#hud{pointer-events:none;color:#efe9dc;font:15px/1.5 Georgia,serif;position:fixed;inset:0}</style>
-  <script type="module" crossorigin src="./assets/index-CDwZLwgM.js"></script>
+    <style>html,body{background:#1b2022;height:100%;margin:0;overflow:hidden}#app{position:fixed;inset:0}#app canvas{width:100%;height:100%;display:block}#hud{pointer-events:none;color:#efe9dc;font:15px/1.5 Georgia,serif;position:fixed;inset:0}#wait{text-align:center;place-content:center;justify-items:center;gap:14px;padding:0 24px;font-size:17px;display:grid;position:absolute;inset:0}#wait h1{letter-spacing:.06em;margin:0;font-size:clamp(38px,7vw,92px);font-weight:400;line-height:1.05}#wait p{max-width:34em;margin:0}#wait button{pointer-events:auto;font:inherit;color:#f4ede0;cursor:pointer;background:#2a3331;border:1px solid #8d897f;border-radius:3px;padding:12px 30px}</style>
+    <script>
+        // Plain old script, for when the page's own cannot run or will not load.
+        (function () {
+            var KEY = "brackenhythe.tries";
+            function say(text, label) {
+                var hud = document.getElementById("hud"); if (!hud) { addEventListener("DOMContentLoaded", function () { say(text, label); }); return; }
+                hud.innerHTML = '<div id="wait"><h1>Brackenhythe</h1><p role="alert"></p></div>'; var box = hud.firstChild; box.lastChild.textContent = text;
+                if (label) { var b = document.createElement("button"); b.textContent = label; b.onclick = function () { try { sessionStorage.removeItem(KEY); } catch (e) { } location.reload(); }; box.appendChild(b); b.focus(); }
+            }
+            window.__astray = function () {
+                var n = 9; try { n = Number(sessionStorage.getItem(KEY) || 0) + 1; sessionStorage.setItem(KEY, String(n)); } catch (e) { }
+                if (n <= 2) setTimeout(function () { location.reload(); }, 1000 * n); else say("The page could not be loaded in full. The connection may have broken off.", "Try again");
+            };
+            window.__tooOld = function () { say("This browser is too old for the town. It needs a recent Chrome, Edge, Opera, Firefox or Safari.", ""); };
+            addEventListener("error", function (e) {
+                if (e.target && e.target.tagName === "SCRIPT") window.__astray();
+                else if (!window.__begun && /SyntaxError|import|export|token/i.test(String(e.message))) window.__tooOld();
+            }, true);
+        })();
+    </script>
+    <script nomodule>window.__tooOld();</script>
+  <script type="module" crossorigin src="./assets/index-DDbqOdSG.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/stage-DnTkeA5P.js">
 </head>
 <body>
     <div id="app"></div>
-    <div id="hud"></div>
+    <div id="hud"><div id="wait"><h1>Brackenhythe</h1><p>Loading…</p><noscript><p>The town is drawn by JavaScript, which is turned off in this browser.</p></noscript></div></div>
 </body>
 </html>
